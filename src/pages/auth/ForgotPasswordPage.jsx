@@ -72,7 +72,7 @@ export default function ForgotPasswordPage({ onRequestReset, busy = false }) {
           </form>
           <div className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
             Need help?{" "}
-            <a className="font-bold text-[#20AD43] hover:underline" href="mailto:support@wakeupcall.app?subject=Account%20access">
+            <a className="font-bold text-[#20AD43] hover:underline" href="mailto:support@getnudged.online?subject=Account%20access">
               Contact support
             </a>
           </div>

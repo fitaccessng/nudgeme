@@ -13,7 +13,7 @@ const questions = [
 export default function FAQPage({ onAuth }) {
   return <PublicLayout active="faq" onSignup={() => onAuth("register")}>
     <main>
-      <PublicPageHeading section="faq" title="Good questions." description="A few straightforward answers about setting up and using Wake-up Call." />
+      <PublicPageHeading section="faq" title="Good questions." description="A few straightforward answers about setting up and using Getnudged." />
       <section className="public-faq">
         {questions.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={16} /></summary><p>{answer}</p></details>)}
       </section>

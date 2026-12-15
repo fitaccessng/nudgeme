@@ -30,7 +30,7 @@ export default function EmailVerificationPage() {
         Need help?{" "}
         <a
           className="font-bold text-[#20AD43] hover:underline"
-          href="mailto:support@wakeupcall.app?subject=Email%20verification"
+          href="mailto:support@getnudged.online?subject=Email%20verification"
         >
           Contact support
         </a>

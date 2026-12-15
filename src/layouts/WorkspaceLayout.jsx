@@ -128,7 +128,7 @@ export default function WorkspaceLayout({
               w<span className="text-[#20AD43]">.</span>
             </span>
             <span className="font-display text-lg font-extrabold tracking-tight text-white">
-              wake-up call
+              getnudged
             </span>
           </a>
 

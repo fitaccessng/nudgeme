@@ -21,10 +21,10 @@ export default function AuthPageFrame({ title, description, children }) {
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
           <a href="/" className="inline-flex items-center gap-2.5 focus:outline-none">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 font-display text-base font-extrabold text-white backdrop-blur-xs lg:h-10 lg:w-10 lg:text-lg">
-              w<span className="text-[#20AD43]">.</span>
+              g<span className="text-[#20AD43]">.</span>
             </span>
             <span className="font-display text-xl font-extrabold tracking-tight text-white lg:text-2xl">
-              wake-up call
+              getnudged
             </span>
           </a>
           <a

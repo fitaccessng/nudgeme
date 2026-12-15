@@ -64,7 +64,7 @@ export default function LoginPage({
               w<span className="text-[#20AD43]">.</span>
             </span>
             <span className="font-display text-xl font-extrabold tracking-tight text-white lg:text-2xl">
-              wake-up call
+              getnudged
             </span>
           </a>
 
@@ -80,7 +80,7 @@ export default function LoginPage({
         {/* Center sign-in headline */}
         <div className="mx-auto mt-10 mb-2 max-w-2xl text-center sm:mt-14 lg:mt-16">
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Wake-up Call<span className="text-[#20AD43]">.</span>
+            Getnudged<span className="text-[#20AD43]">.</span>
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base lg:max-w-lg lg:text-lg">
             Sign in to craft popups, manage active nudges, and check

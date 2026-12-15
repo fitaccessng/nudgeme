@@ -1,5 +1,5 @@
 {
-  "name": "wake-up-call",
+  "name": "getnudged",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -20,13 +20,13 @@
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.19.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }

@@ -2,7 +2,7 @@ import { ArrowRight, Check, LockKeyhole } from "lucide-react";
 
 export function PublicPageHeading({ section, title, description }) {
   return <section className="public-page-heading">
-    <span className="section-overline">WAKE-UP CALL / {section.toUpperCase()}</span>
+    <span className="section-overline">GETNUDGED / {section.toUpperCase()}</span>
     <h1>{title}</h1>
     <p>{description}</p>
   </section>;

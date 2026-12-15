@@ -1,6 +1,6 @@
-# Wake-up Call
+# Getnudged
 
-Wake-up Call is a React dashboard and embeddable popup service backed by an Express API and SQLite. Campaigns, websites, leads, events, variants, webhook destinations, accounts, and billing records are persisted through the API.
+Getnudged is a React dashboard and embeddable popup service backed by an Express API and SQLite. Campaigns, websites, leads, events, variants, webhook destinations, accounts, and billing records are persisted through the API.
 
 ## Local development
 
@@ -36,6 +36,8 @@ Password recovery uses `/api/auth/forgot-password` and `/api/auth/reset-password
 6. To enable payments, configure the Bachs values in `.env.example`: choose the sandbox API URL with an `sk_sandbox_` key or the live API URL with an `sk_live_` key, set `BACHS_WEBHOOK_SECRET`, `APP_URL`, and the Bachs product IDs for each paid plan. Configure Bachs to send signed billing events to `/api/billing/webhook`. Checkout redirects alone do not activate access; signed Bachs events do.
 7. To enable the low-cost AI popup generator, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey), then set `AI_PROVIDER=gemini`, `GEMINI_API_KEY`, and `GEMINI_MODEL=gemini-3.5-flash-lite` on the server. The assistant uses a small Flash-Lite model and generates popup copy, format, trigger, and lead-form settings from a plain-language instruction. The AI API key is never sent to the browser. Optional OpenAI support is available with `AI_PROVIDER=openai`, `OPENAI_API_KEY`, and `OPENAI_MODEL`. Review the provider's current pricing and data-use terms before using it with production data.
 8. To enable password recovery, configure `PASSWORD_RESET_DELIVERY_URL` to a trusted HTTPS webhook and `PASSWORD_RESET_DELIVERY_TOKEN` as its bearer credential. Set `APP_URL` to the dashboard origin. The receiver must handle the documented JSON payload by delivering the single-use link; tokens expire after 30 minutes. Use localhost HTTP only for local development and testing.
+
+For the production domain, attach `getnudged.online` to the app port at the hosting provider, then add the provider's requested DNS records at the domain registrar. Keep `APP_URL`, `PUBLIC_API_URL`, and `CORS_ORIGINS` aligned with `https://getnudged.online`.
 
 SQLite is configured for WAL mode and foreign keys. Back up the database using a SQLite-aware backup procedure and retain the volume across deployments. The built-in rate limiter is process-local; use shared edge/API rate limiting for multi-instance deployments.
 

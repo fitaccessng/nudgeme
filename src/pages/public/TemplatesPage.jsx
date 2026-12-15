@@ -95,7 +95,7 @@ export default function TemplatesPage({ onAuth }) {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="animate-slide-up mx-auto max-w-3xl text-center">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#20AD43]/30 bg-[#20AD43]/10 px-3.5 py-1.5 text-xs font-semibold text-[#15803d]">
-                  <LayoutTemplate size={14} /> Wake-up Call Template Library
+                  <LayoutTemplate size={14} /> Getnudged Template Library
                 </div>
 
                 <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[#09294B] sm:text-5xl">
@@ -228,7 +228,7 @@ export default function TemplatesPage({ onAuth }) {
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-base text-slate-300">
                 Start with any template above and tailor triggers, fields, and
-                styling in the Wake-up Call editor.
+                styling in the Getnudged editor.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
                 <button
