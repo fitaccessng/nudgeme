@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db } from "./db.js";
 import { clearSession, issueSession, requireAuth, requireCsrf } from "./auth.js";
 import { verifyBachsSignature } from "./bachs-signature.js";
+import { createGoogleOAuthState, verifyGoogleOAuthState } from "./google-oauth.js";
 
 declare global {
   namespace Express {
@@ -540,6 +541,167 @@ const registerSchema = z.object({
   password: passwordSchema,
   name: z.string().trim().min(1).max(100).optional(),
 }).strict();
+const googleTokenSchema = z.object({ access_token: z.string().min(1).max(8192) });
+const googleProfileSchema = z.object({
+  sub: z.string().min(1).max(255),
+  email: emailSchema,
+  email_verified: z.boolean(),
+  name: z.string().trim().max(100).optional(),
+}).passthrough();
+const googleStateCookie = "nudge_google_oauth";
+const googleStateCookiePath = "/api/auth/google";
+
+function googleOAuthConfig(): { clientId: string; clientSecret: string; appUrl: URL; redirectUri: string } | null {
+  const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+  const appUrl = appBaseUrl();
+  if (!clientId || !clientSecret || !appUrl) return null;
+  const callback = new URL("/api/auth/google/callback", appUrl);
+  return { clientId, clientSecret, appUrl: new URL(appUrl), redirectUri: callback.toString() };
+}
+
+function clearGoogleOAuthState(res: Response): void {
+  const secure = process.env.NODE_ENV === "production";
+  res.clearCookie(googleStateCookie, {
+    httpOnly: true, secure, sameSite: "lax", path: googleStateCookiePath,
+  });
+}
+
+function googleOAuthFailure(res: Response, appUrl: URL | null, reason: "unavailable" | "failed"): void {
+  const destination = appUrl ? new URL("/login", appUrl) : new URL("/login", "http://localhost");
+  destination.searchParams.set("google", reason);
+  res.redirect(303, appUrl ? destination.toString() : `${destination.pathname}${destination.search}`);
+}
+
+app.get("/api/auth/google", (req, res) => {
+  const config = googleOAuthConfig();
+  if (!config) {
+    res.setHeader("Cache-Control", "no-store");
+    return googleOAuthFailure(res, null, "unavailable");
+  }
+
+  const requestHost = req.get("host");
+  if (requestHost && requestHost.toLowerCase() !== config.appUrl.host.toLowerCase()) {
+    return res.redirect(302, new URL("/api/auth/google", config.appUrl).toString());
+  }
+
+  const authSecret = process.env.AUTH_SECRET;
+  if (!authSecret || authSecret.length < 32) {
+    res.setHeader("Cache-Control", "no-store");
+    return googleOAuthFailure(res, config.appUrl, "unavailable");
+  }
+
+  const { state, cookieValue, challenge } = createGoogleOAuthState(authSecret);
+  res.setHeader("Cache-Control", "no-store");
+  res.cookie(googleStateCookie, cookieValue, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: googleStateCookiePath,
+    maxAge: 10 * 60 * 1000,
+  });
+
+  const authorizationUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorizationUrl.search = new URLSearchParams({
+    client_id: config.clientId,
+    redirect_uri: config.redirectUri,
+    response_type: "code",
+    scope: "openid email profile",
+    state,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
+  }).toString();
+  return res.redirect(302, authorizationUrl.toString());
+});
+
+app.get("/api/auth/google/callback", async (req, res, next) => {
+  const config = googleOAuthConfig();
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  clearGoogleOAuthState(res);
+
+  if (!config) return googleOAuthFailure(res, null, "unavailable");
+  if (typeof req.query.error === "string" || typeof req.query.code !== "string" ||
+      typeof req.query.state !== "string") {
+    return googleOAuthFailure(res, config.appUrl, "failed");
+  }
+  const authSecret = process.env.AUTH_SECRET;
+  const cookieValue = req.cookies?.[googleStateCookie];
+  if (!authSecret || !cookieValue) return googleOAuthFailure(res, config.appUrl, "failed");
+  const verifier = verifyGoogleOAuthState(authSecret, cookieValue, req.query.state);
+  if (!verifier) return googleOAuthFailure(res, config.appUrl, "failed");
+
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: config.clientId,
+        client_secret: config.clientSecret,
+        code: req.query.code,
+        code_verifier: verifier,
+        grant_type: "authorization_code",
+        redirect_uri: config.redirectUri,
+      }),
+      signal: AbortSignal.timeout(10000),
+    }).catch(() => null);
+    if (!tokenResponse?.ok) return googleOAuthFailure(res, config.appUrl, "failed");
+    const tokenPayload = await tokenResponse.json().catch(() => null);
+    const token = googleTokenSchema.safeParse(tokenPayload);
+    if (!token.success) return googleOAuthFailure(res, config.appUrl, "failed");
+
+    const profileResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+      headers: { Authorization: `Bearer ${token.data.access_token}` },
+      signal: AbortSignal.timeout(10000),
+    }).catch(() => null);
+    if (!profileResponse?.ok) return googleOAuthFailure(res, config.appUrl, "failed");
+    const profilePayload = await profileResponse.json().catch(() => null);
+    const profile = googleProfileSchema.safeParse(profilePayload);
+    if (!profile.success || !profile.data.email_verified) {
+      return googleOAuthFailure(res, config.appUrl, "failed");
+    }
+
+    const linkedUser = db.prepare("SELECT id,auth_version FROM users WHERE google_sub=?")
+      .get(profile.data.sub) as { id: string; auth_version: number } | undefined;
+    let user = linkedUser;
+    if (!user) {
+      const emailUser = db.prepare("SELECT id,google_sub,auth_version FROM users WHERE email=?")
+        .get(profile.data.email) as { id: string; google_sub: string | null; auth_version: number } | undefined;
+      if (emailUser?.google_sub && emailUser.google_sub !== profile.data.sub) {
+        return googleOAuthFailure(res, config.appUrl, "failed");
+      }
+
+      if (emailUser) {
+        db.prepare(`UPDATE users SET google_sub=?,name=CASE WHEN name='' THEN ? ELSE name END
+          WHERE id=? AND (google_sub IS NULL OR google_sub=?)`)
+          .run(profile.data.sub, profile.data.name ?? "", emailUser.id, profile.data.sub);
+        user = db.prepare("SELECT id,auth_version FROM users WHERE google_sub=?")
+          .get(profile.data.sub) as { id: string; auth_version: number } | undefined;
+      } else {
+        const userId = id();
+        const passwordHash = await bcrypt.hash(randomBytes(32).toString("base64url"), 12);
+        try {
+          db.prepare(`INSERT INTO users(id,email,password_hash,name,profile_json,created_at,google_sub)
+            VALUES(?,?,?,?,?,?,?)`)
+            .run(userId, profile.data.email, passwordHash, profile.data.name ?? "", "{}", now(), profile.data.sub);
+          user = { id: userId, auth_version: 0 };
+        } catch (error) {
+          if ((error as { code?: string })?.code !== "SQLITE_CONSTRAINT_UNIQUE") throw error;
+          user = db.prepare("SELECT id,auth_version FROM users WHERE google_sub=?")
+            .get(profile.data.sub) as { id: string; auth_version: number } | undefined;
+          if (!user) return googleOAuthFailure(res, config.appUrl, "failed");
+        }
+      }
+    }
+
+    if (!user) return googleOAuthFailure(res, config.appUrl, "failed");
+    issueSession(user.id, res, user.auth_version);
+    return res.redirect(303, new URL("/app", config.appUrl).toString());
+  } catch (error) {
+    return next(error);
+  }
+});
+
 app.post("/api/auth/register", async (req, res, next) => {
   try {
     const input = validate(registerSchema, req.body);

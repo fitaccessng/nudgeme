@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import BrandLogo from "./BrandLogo.jsx";
 
 export default function AuthPageFrame({ title, description, children }) {
   return (
@@ -19,14 +20,7 @@ export default function AuthPageFrame({ title, description, children }) {
 
       <header className="relative z-10 flex flex-col justify-between px-6 pt-5 pb-12 text-white sm:px-10 sm:pb-16 lg:px-16 lg:pt-8 lg:pb-20">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
-          <a href="/" className="inline-flex items-center gap-2.5 focus:outline-none">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 font-display text-base font-extrabold text-white backdrop-blur-xs lg:h-10 lg:w-10 lg:text-lg">
-              g<span className="text-[#20AD43]">.</span>
-            </span>
-            <span className="font-display text-xl font-extrabold tracking-tight text-white lg:text-2xl">
-              getnudged
-            </span>
-          </a>
+          <BrandLogo className="auth-brand" />
           <a
             href="/"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white/90 backdrop-blur-xs transition-colors hover:bg-white/20 hover:text-white lg:px-5 lg:py-2.5 lg:text-sm"

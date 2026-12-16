@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ArrowRight, Eye, EyeOff, LoaderCircle, Lock, Mail, UserRound } from "lucide-react";
 import AuthPageFrame from "../../components/AuthPageFrame.jsx";
+import GoogleSignInButton from "../../components/GoogleSignInButton.jsx";
 
 export default function SignupPage({ onModeChange, onSubmit, busy = false }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -83,6 +84,13 @@ export default function SignupPage({ onModeChange, onSubmit, busy = false }) {
           {!busy && <ArrowRight size={17} />}
         </button>
       </form>
+
+      <div className="my-6 flex items-center gap-3 lg:my-7">
+        <div className="h-px flex-1 bg-slate-200" />
+        <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">or</span>
+        <div className="h-px flex-1 bg-slate-200" />
+      </div>
+      <GoogleSignInButton />
 
       <div className="mt-7 flex items-center justify-center gap-1.5 border-t border-slate-100 pt-5 text-sm text-slate-600 lg:mt-8 lg:pt-6 lg:text-base">
         <span>Already have an account?</span>

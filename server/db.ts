@@ -136,6 +136,10 @@ const migrations = [
     event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, received_at TEXT NOT NULL
   );
   `,
+  `
+  ALTER TABLE users ADD COLUMN google_sub TEXT;
+  CREATE UNIQUE INDEX users_google_sub ON users(google_sub) WHERE google_sub IS NOT NULL;
+  `,
 ];
 
 db.exec(`CREATE TABLE IF NOT EXISTS schema_migrations (

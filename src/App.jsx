@@ -6,6 +6,7 @@ import {
   LogOut, Mail, Menu, MousePointer2, Plus, Rocket, Settings2, ShieldCheck, Sparkles,
   Target, Trash2, Users, X, Zap,
 } from "lucide-react";
+import BrandLogo from "./components/BrandLogo.jsx";
 import { templates, defaultPopup } from "./data/templates.js";
 import {
   adminPages, authPages, navigation, pagePaths,
@@ -552,7 +553,7 @@ function App() {
   }
 
   if (user === undefined) {
-    return <div className="boot-screen"><span className="brand-mark">w.</span><LoaderCircle className="spin" size={20} /></div>;
+    return <div className="boot-screen"><BrandLogo className="boot-logo" /><LoaderCircle className="spin" size={20} /></div>;
   }
 
   if (publicPages.has(page)) {
@@ -668,7 +669,7 @@ function Landing({ onAuth, onCheckout, busy, planAvailability }) {
   return (
     <div className="landing">
       <header className="landing-nav">
-        <a className="brand-lockup brand-dark" href={pagePaths.home}><span className="brand-mark">g.</span><span>getnudged</span></a>
+        <BrandLogo href={pagePaths.home} className="brand-dark" />
         <nav className="landing-links"><a href={pagePaths.features}>Features</a><a href={pagePaths.templates}>Templates</a><a href={pagePaths.integrationsPublic}>Integrations</a><a href={pagePaths.pricing}>Pricing</a></nav>
         <div className="landing-actions"><button className="text-button" onClick={() => onAuth("login")}>Log in</button><button className="button button-dark button-small" onClick={() => onAuth("register")}>Get started <ArrowRight size={15} /></button></div>
       </header>
@@ -698,7 +699,7 @@ function Landing({ onAuth, onCheckout, busy, planAvailability }) {
       <section id="how" className="landing-section intro-section"><div className="section-overline">THE GOOD PART</div><h2>Helpful, not <em>in the way.</em></h2><p className="section-intro">The internet has enough interruptions. Getnudged makes the ones that matter feel like they belong.</p><div className="feature-grid"><Feature icon={MousePointer2} index="01" title="Right place. Right moment." text="Show the right message when visitors are ready—not the second they land." /><Feature icon={Sparkles} index="02" title="A look that feels like yours." text="Start with a considered template, then make every detail your own." /><Feature icon={BarChart3} index="03" title="Know what’s working." text="Real visitor interactions, clear performance, and experiments you can trust." /></div></section>
       <section id="templates" className="template-band"><div><div className="section-overline">A GOOD PLACE TO START</div><h2>Skip the blank canvas.</h2><p>Pick a starting point. Make it yours. Launch when it feels right.</p><button className="button button-dark" onClick={() => onAuth("register")}>Explore the templates <ArrowRight size={15} /></button></div><div className="template-stack"><div className="template-card template-card-front"><span className="template-tag">WELCOME OFFER</span><b>A little something<br />for your first order.</b><div className="template-line" /><small>HELLO10 · COPY CODE</small></div><div className="template-card template-card-back"><span className="template-tag">EXIT INTENT</span><b>Leaving already?</b><small>Take 10% with you.</small></div><span className="template-orbit orbit-a" /><span className="template-orbit orbit-b" /></div></section>
       <section id="pricing" className="pricing-section"><div className="section-overline">SIMPLE BY DESIGN</div><h2>Room to grow.<br /><em>Nothing to guess.</em></h2><div className="pricing-grid"><PriceCard name="Free" price="$0" description="A lovely place to begin." features={["Popup editor & templates", "All five popup formats", "Consent-based lead capture", "Real campaign analytics"]} onClick={() => onAuth("register")} cta="Start for free" /><PriceCard name="Starter" price="Monthly" description="Billed through your Bachs checkout." features={["Monthly subscription", "Experiment with variants", "Connect secure webhooks", "Price set in your billing account"]} onClick={() => onCheckout("starter")} cta="Choose Starter" featured busy={busy} checkoutReady={planAvailability.starter} /><PriceCard name="Lifetime" price="One-time" description="A single payment through Bachs." features={["One-time payment", "No recurring subscription", "Use current platform features", "Price set in your billing account"]} onClick={() => onCheckout("lifetime")} cta="Get lifetime access" busy={busy} checkoutReady={planAvailability.lifetime} /></div><p className="pricing-note">Bachs product settings determine checkout amounts. Plan-specific usage limits are not configured yet.</p></section>
-      <footer className="landing-footer"><a className="brand-lockup brand-dark" href={pagePaths.home}><span className="brand-mark">g.</span><span>getnudged</span></a><nav className="public-footer-links"><a href={pagePaths.about}>About</a><a href={pagePaths.docs}>Documentation</a><a href={pagePaths.faq}>FAQ</a><a href={pagePaths.contact}>Contact</a></nav><span>© 2026 Getnudged</span></footer>
+      <footer className="landing-footer"><BrandLogo href={pagePaths.home} className="brand-dark" /><nav className="public-footer-links"><a href={pagePaths.about}>About</a><a href={pagePaths.docs}>Documentation</a><a href={pagePaths.faq}>FAQ</a><a href={pagePaths.contact}>Contact</a></nav><span>© 2026 Getnudged</span></footer>
     </div>
   );
 }
@@ -709,7 +710,7 @@ function PublicNav({ active, onAuth }) {
     ["integrationsPublic", "Integrations"], ["docs", "Docs"],
   ];
   return <header className="landing-nav public-page-nav">
-    <a className="brand-lockup brand-dark" href={pagePaths.home}><span className="brand-mark">g.</span><span>getnudged</span></a>
+    <BrandLogo href={pagePaths.home} className="brand-dark" />
     <nav className="landing-links">{links.map(([id, label]) => <a key={id} href={pagePaths[id]} aria-current={active === id ? "page" : undefined}>{label}</a>)}</nav>
     <div className="landing-actions"><a className="text-button" href={pagePaths.login}>Log in</a><button className="button button-dark button-small" onClick={() => onAuth("register")}>Get started <ArrowRight size={15} /></button></div>
   </header>;
@@ -759,7 +760,7 @@ function MarketingPage({ page, onAuth, onCheckout, busy, planAvailability }) {
       ].map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={16} /></summary><p>{answer}</p></details>)}</section>}
       {page !== "pricing" && <section className="public-page-cta"><div><span className="section-overline">MAKE EVERY VISIT COUNT</span><h2>A better popup starts with a good moment.</h2></div><button className="button button-lime" onClick={() => onAuth("register")}>Get started <ArrowRight size={15} /></button></section>}
     </main>
-    <footer className="landing-footer"><a className="brand-lockup brand-dark" href={pagePaths.home}><span className="brand-mark">g.</span><span>getnudged</span></a><nav className="public-footer-links">{[["about", "About"], ["docs", "Documentation"], ["faq", "FAQ"], ["contact", "Contact"]].map(([id, label]) => <a href={pagePaths[id]} key={id}>{label}</a>)}</nav><span>© 2026 Getnudged</span></footer>
+    <footer className="landing-footer"><BrandLogo href={pagePaths.home} className="brand-dark" /><nav className="public-footer-links">{[["about", "About"], ["docs", "Documentation"], ["faq", "FAQ"], ["contact", "Contact"]].map(([id, label]) => <a href={pagePaths[id]} key={id}>{label}</a>)}</nav><span>© 2026 Getnudged</span></footer>
   </div>;
 }
 
@@ -774,7 +775,7 @@ function PriceCard({ name, price, description, features, onClick, cta, featured,
 }
 
 function AuthModal({ mode, setMode, onSubmit, busy }) {
-  return <div className="overlay auth-overlay" onMouseDown={(event) => event.target === event.currentTarget && setMode("")}><section className="auth-card"><button className="modal-close" onClick={() => setMode("")} aria-label="Close"><X size={19} /></button><a className="brand-lockup brand-dark" href="#"><span className="brand-mark">g.</span><span>getnudged</span></a><span className="section-overline">{mode === "register" ? "YOUR NEXT GOOD IDEA" : "GOOD TO SEE YOU"}</span><h2>{mode === "register" ? "Make every visit count." : "Welcome back."}</h2><p>{mode === "register" ? "Create your free workspace. No card, no code, no pressure." : "Sign in to pick up where you left off."}</p><form onSubmit={onSubmit} className="form-stack">{mode === "register" && <Field label="Your name"><input name="name" autoComplete="name" placeholder="Avery Lane" required /></Field>}<Field label="Email address"><input name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></Field><Field label="Password"><input name="password" type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} minLength={12} placeholder="At least 12 characters" required /></Field><button className="button button-dark button-full" disabled={busy}>{busy ? <LoaderCircle className="spin" size={17} /> : null}{mode === "register" ? "Create your account" : "Log in"}<ArrowRight size={16} /></button></form><div className="auth-switch">{mode === "register" ? "Already have an account?" : "New to Getnudged?"}<button onClick={() => setMode(mode === "register" ? "login" : "register")}>{mode === "register" ? "Log in" : "Create account"}</button></div><small className="auth-legal">By continuing, you agree to use visitor data responsibly and only with consent.</small></section></div>;
+  return <div className="overlay auth-overlay" onMouseDown={(event) => event.target === event.currentTarget && setMode("")}><section className="auth-card"><button className="modal-close" onClick={() => setMode("")} aria-label="Close"><X size={19} /></button><BrandLogo className="brand-dark" /><span className="section-overline">{mode === "register" ? "YOUR NEXT GOOD IDEA" : "GOOD TO SEE YOU"}</span><h2>{mode === "register" ? "Make every visit count." : "Welcome back."}</h2><p>{mode === "register" ? "Create your free workspace. No card, no code, no pressure." : "Sign in to pick up where you left off."}</p><form onSubmit={onSubmit} className="form-stack">{mode === "register" && <Field label="Your name"><input name="name" autoComplete="name" placeholder="Avery Lane" required /></Field>}<Field label="Email address"><input name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></Field><Field label="Password"><input name="password" type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} minLength={12} placeholder="At least 12 characters" required /></Field><button className="button button-dark button-full" disabled={busy}>{busy ? <LoaderCircle className="spin" size={17} /> : null}{mode === "register" ? "Create your account" : "Log in"}<ArrowRight size={16} /></button></form><div className="auth-switch">{mode === "register" ? "Already have an account?" : "New to Getnudged?"}<button onClick={() => setMode(mode === "register" ? "login" : "register")}>{mode === "register" ? "Log in" : "Create account"}</button></div><small className="auth-legal">By continuing, you agree to use visitor data responsibly and only with consent.</small></section></div>;
 }
 
 function AuthPage({ page, mode, onModeChange, onSubmit, busy }) {
@@ -787,7 +788,7 @@ function AuthPage({ page, mode, onModeChange, onSubmit, busy }) {
   return <main className="auth-page">
     <a className="auth-back-home" href={pagePaths.home}><ArrowLeft size={15} /> Back to Getnudged</a>
     <section className="auth-card auth-page-card">
-      <a className="brand-lockup brand-dark" href={pagePaths.home}><span className="brand-mark">g.</span><span>getnudged</span></a>
+      <BrandLogo href={pagePaths.home} className="brand-dark" />
       {isRecovery ? <>
         <span className="section-overline">ACCOUNT ACCESS</span><h1>{recoveryCopy[page][0]}</h1><p>{recoveryCopy[page][1]}</p>
         <a className="button button-dark button-full" href="mailto:support@getnudged.online?subject=Account%20access">Contact support <Mail size={15} /></a>

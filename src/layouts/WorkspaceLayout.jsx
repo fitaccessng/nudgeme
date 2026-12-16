@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { adminPages } from "../routes.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 
 function NavigationButton({ item, active, onClick }) {
   const Icon = item.icon;
@@ -120,17 +121,7 @@ export default function WorkspaceLayout({
 
         <div className="relative z-10">
           {/* Brand Lockup */}
-          <a
-            href="/app"
-            className="flex items-center gap-2.5 px-2 py-1 focus:outline-none"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 font-display text-base font-extrabold text-white">
-              w<span className="text-[#20AD43]">.</span>
-            </span>
-            <span className="font-display text-lg font-extrabold tracking-tight text-white">
-              getnudged
-            </span>
-          </a>
+          <BrandLogo href="/app" className="workspace-brand" />
 
           {/* Current Workspace Pill */}
           <div

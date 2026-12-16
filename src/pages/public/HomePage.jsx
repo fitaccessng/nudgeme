@@ -10,6 +10,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import BrandLogo from "../../components/BrandLogo.jsx";
 
 function FeatureCard({ icon: Icon, index, title, text, accentClass, delay }) {
   return (
@@ -192,17 +193,7 @@ export default function HomePage({ onAuth, onCheckout, busy = false, planAvailab
       {/* Sticky Glassmorphic Navigation */}
       <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          <a
-            href="/"
-            className="flex items-center gap-2.5 focus:outline-none"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#09294B] font-display text-lg font-extrabold text-white shadow-sm">
-              n<span className="text-[#20AD43]">.</span>
-            </span>
-            <span className="font-display text-xl font-extrabold tracking-tight text-[#09294B]">
-              nodgeme
-            </span>
-          </a>
+          <BrandLogo className="home-brand" />
 
           {/* Desktop Links */}
           <nav
@@ -679,14 +670,7 @@ export default function HomePage({ onAuth, onCheckout, busy = false, planAvailab
       {/* Footer */}
       <footer className="border-t border-slate-200/80 bg-white py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <a href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#09294B] font-display text-base font-extrabold text-white">
-              n<span className="text-[#20AD43]">.</span>
-            </span>
-            <span className="font-display text-lg font-extrabold text-[#09294B]">
-              nodgeme
-            </span>
-          </a>
+          <BrandLogo className="footer-brand" />
 
           <nav
             className="flex flex-wrap justify-center gap-6 text-sm font-medium text-slate-600"
