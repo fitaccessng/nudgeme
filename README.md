@@ -30,7 +30,7 @@ Password recovery uses `/api/auth/forgot-password` and `/api/auth/reset-password
 
 1. Provision a persistent volume for `DATABASE_PATH`, then install dependencies and build the frontend with `npm ci && npm run build`.
 2. Configure `AUTH_SECRET`, `DATABASE_PATH`, `APP_URL`, `PUBLIC_API_URL`, and `CORS_ORIGINS` from `.env.example`. `AUTH_SECRET` must be a unique, random secret of at least 32 characters.
-3. Set `PUBLIC_API_URL` to the public HTTPS origin that serves both the API and `widget.js`. Set `APP_URL` to the dashboard origin. Put the dashboard origin in `CORS_ORIGINS`; add other trusted dashboard origins as comma-separated values.
+3. Set `PUBLIC_API_URL` to the public HTTPS origin that serves both the API and `widget.js`. Set `APP_URL` to the dashboard origin. Put every dashboard origin in `CORS_ORIGINS` as a comma-separated value, including `https://getnudged.dockhive.sh` if using that hostname.
 4. Start the API with `npm start` under `NODE_ENV=production`. The Express server serves the built dashboard and SDK from the same origin. Terminate TLS at a trusted reverse proxy and forward requests to the configured API port.
 5. To grant platform-admin access, set `ADMIN_USER_IDS` to explicitly provisioned user IDs. Do not grant roles based on public email addresses.
 6. To enable payments, configure the Bachs values in `.env.example`: choose the sandbox API URL with an `sk_sandbox_` key or the live API URL with an `sk_live_` key, set `BACHS_WEBHOOK_SECRET`, `APP_URL`, and the Bachs product IDs for each paid plan. Configure Bachs to send signed billing events to `/api/billing/webhook`. Checkout redirects alone do not activate access; signed Bachs events do.
